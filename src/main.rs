@@ -14,9 +14,8 @@ use clap::Parser;
 
 use error::Error;
 
-// NOTE: The CLI, testing, and benchmarking plumbing in this crate was
-// vibe-coded from a manually designed shape. Review it before treating it as
-// production code.
+// NOTE: AI has been used to generate boilerplate and some tangential features,
+//       refactoring etc. but design & implementation of days was by hand
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Solution {
