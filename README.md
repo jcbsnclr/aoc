@@ -83,6 +83,10 @@ the "foo" case and is selected with --case foo.
 Each case's answers live in the same-stem .exp file (foo.txt -> foo.exp).
 --test requires that .exp; a missing one counts as a failure.
 
+<day dir>/example.exp:
+  part1 = 123
+  part = foo 
+
 Without --case, a plain run uses the "input" case, while --test runs
 every *.txt in the day directory.
 
