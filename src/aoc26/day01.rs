@@ -10,28 +10,25 @@ enum FrequencyOrder {
     LeastCommon,
 }
 
-impl Day1 {
-    /// Product of the three IDs with the highest or lowest occurrence counts.
-    fn top_thing_product(ids: &[u32], order: FrequencyOrder) -> u32 {
-        let mut counters = HashMap::new();
+fn top_thing_product(ids: &[u32], order: FrequencyOrder) -> u32 {
+    let mut counters = HashMap::new();
 
-        for &id in ids {
-            *counters.entry(id).or_insert(0_u32) += 1;
-        }
-
-        let mut sorted: Vec<_> = counters.into_iter().collect();
-
-        match order {
-            FrequencyOrder::MostCommon => {
-                sorted.sort_by(|(_, lhs), (_, rhs)| rhs.cmp(lhs));
-            }
-            FrequencyOrder::LeastCommon => {
-                sorted.sort_by(|(_, lhs), (_, rhs)| lhs.cmp(rhs));
-            }
-        }
-
-        sorted.into_iter().take(3).map(|(id, _)| id).product()
+    for &id in ids {
+        *counters.entry(id).or_insert(0_u32) += 1;
     }
+
+    let mut sorted: Vec<_> = counters.into_iter().collect();
+
+    match order {
+        FrequencyOrder::MostCommon => {
+            sorted.sort_by(|(_, lhs), (_, rhs)| rhs.cmp(lhs));
+        }
+        FrequencyOrder::LeastCommon => {
+            sorted.sort_by(|(_, lhs), (_, rhs)| lhs.cmp(rhs));
+        }
+    }
+
+    sorted.into_iter().take(3).map(|(id, _)| id).product()
 }
 
 impl Day for Day1 {
@@ -49,10 +46,10 @@ impl Day for Day1 {
     }
 
     fn part1(input: &Self::Parsed) -> Option<Self::Part1> {
-        Some(Self::top_thing_product(input, FrequencyOrder::MostCommon))
+        Some(top_thing_product(input, FrequencyOrder::MostCommon))
     }
 
     fn part2(input: &Self::Parsed) -> Option<Self::Part2> {
-        Some(Self::top_thing_product(input, FrequencyOrder::LeastCommon))
+        Some(top_thing_product(input, FrequencyOrder::LeastCommon))
     }
 }
