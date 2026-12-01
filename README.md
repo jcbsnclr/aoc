@@ -2,8 +2,7 @@
 
 ## Progress
 - [ ] AoC 2025
-  - [ ] Day 01
-    - [x] Part 1
+  - [x] Day 01
   - [ ] Day 02
   - [ ] Day 03
   - [ ] Day 04

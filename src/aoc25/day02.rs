@@ -1,0 +1,26 @@
+use crate::Day;
+
+pub struct Day2;
+
+impl Day for Day2 {
+    const DAY: usize = 2;
+
+    type Parsed = ();
+    type Part1 = u64;
+    type Part2 = u64;
+
+    fn parse(_source: &str) -> Self::Parsed {
+        // TODO
+        todo!()
+    }
+
+    fn part1(_input: &Self::Parsed) -> Option<Self::Part1> {
+        // TODO
+        None
+    }
+
+    fn part2(_input: &Self::Parsed) -> Option<Self::Part2> {
+        // TODO
+        None
+    }
+}
