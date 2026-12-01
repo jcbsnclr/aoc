@@ -1,3 +1,8 @@
+//! # `aoc` -- Advent of Code solutions & framework written in Rust
+//!
+//! *NOTE:* AI has been used to generate boilerplate and some tangential features,
+//!      refactoring etc. but design & implementation of days was by hand
+
 mod aoc25;
 mod aoc26;
 mod cli;
@@ -13,9 +18,6 @@ use std::time::{Duration, Instant};
 use clap::Parser;
 
 use error::Error;
-
-// NOTE: AI has been used to generate boilerplate and some tangential features,
-//       refactoring etc. but design & implementation of days was by hand
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Solution {
